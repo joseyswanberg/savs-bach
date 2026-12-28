@@ -1,0 +1,9 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function crew() { return request.auth != null && request.auth.token.email == 'crew@example.com'; }
+    function bride() { return request.auth != null && request.auth.token.email == 'bride@example.com'; }
+    match /planner/{id} { allow read, write: if crew() || bride(); }
+    match /crew/{id} { allow read, write: if crew(); }
+  }
+}

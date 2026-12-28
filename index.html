@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bach weekend</title>
+<!--HEAD-LINKS-->
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.png">
+<meta name="apple-mobile-web-app-title" content="Bach weekend">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="robots" content="noindex">
+<!--/HEAD-LINKS-->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Gelasio:wght@500;600&family=Sacramento&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3565BD;--txt:#27427A;--bg:#EFF7FF;--line:#A9C3EC;--fill:#DCEAFC;--card:#fff;--ser:Gelasio,Georgia,serif;--scr:Sacramento,'Snell Roundhand',cursive;--top:env(safe-area-inset-top,0px);--bot:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.4 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--ser);font-weight:600;color:var(--ink);line-height:1.12;margin:0;text-wrap:balance}
+h1{font-size:34px}h2{font-size:21px}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:2px}
+.demo{background:var(--ink);color:#fff;font-size:14px;padding:calc(8px + var(--top)) 16px 8px;display:flex;gap:12px;align-items:center;justify-content:center;flex-wrap:wrap;text-align:center}
+.demo button{min-height:36px;border:1.5px solid #fff;border-radius:99px;background:none;color:#fff;padding:0 14px;font-weight:600}
+main{max-width:480px;margin:0 auto;padding:calc(22px + var(--top)) 20px calc(104px + var(--bot));display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.demo:not([hidden])~#app main{padding-top:22px}
+main.solo{padding-bottom:40px}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;background:var(--card);border-top:1.5px solid var(--line);display:flex;justify-content:center;padding:0 6px calc(8px + var(--bot))}
+nav button{flex:1;max-width:120px;min-height:58px;background:none;border:0;border-top:3px solid transparent;display:grid;place-items:center;align-content:center;gap:3px;font-size:13px;padding:0 2px}
+nav [aria-current]{color:var(--ink);border-color:var(--ink);font-weight:600}
+.sub{font-size:16px;margin-top:6px}
+.sm{font-size:14px}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.row{display:flex;align-items:center;gap:12px}
+.row>.g{flex:1;overflow-wrap:anywhere}
+.list>*+*{border-top:1px solid var(--line)}
+.list{gap:0;padding-block:4px}
+.list>.row{padding:10px 0;min-height:54px}
+.btn{min-height:48px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.sm{min-height:44px;font-size:15px;padding:0 13px;flex:none}
+.btn.dash{border-style:dashed}
+.btn.bad{border-color:#A3271B;color:#A3271B}
+.wide{width:100%}
+.tag{flex:none;font-size:13px;padding:3px 10px;border-radius:99px;border:1.5px dashed var(--ink);color:var(--ink)}
+.tag.ok{background:var(--ink);border-style:solid;color:#fff}
+.back{background:none;border:0;padding:0;min-height:44px;margin:-12px 0;color:var(--ink);font-weight:600;text-align:left;justify-self:start}
+.av{width:34px;height:34px;flex:none;border-radius:50%;border:1.5px solid var(--ink);background:var(--ink);color:#fff;display:inline-grid;place-items:center;font:600 15px/1 var(--ser)}
+.av.no{background:var(--card);color:var(--ink);border-style:dashed}
+.faces{display:flex;gap:5px;flex-wrap:wrap}.faces .av{width:30px;height:30px}
+/* invite */
+.hero{position:relative;height:372px;display:grid;place-content:center;justify-items:center;text-align:center;color:var(--ink)}
+.hero>svg.frame{position:absolute;inset:0;width:100%;height:100%}
+.hero h1{font:500 17px/1.2 var(--ser)}
+.hero h1 span{display:block;font:400 clamp(42px,13vw,50px)/.86 var(--scr);margin:2px 0 6px}
+.hero p{font:600 16px/1.35 var(--ser);margin-top:8px}
+.mebtn{justify-self:end;margin:-12px 0 -10px;min-width:44px;min-height:44px;background:none;border:0;padding:0;display:grid;place-items:center end}
+.dayrow{width:100%;background:none;border:0;display:flex;align-items:center;gap:14px;min-height:66px;padding:0;text-align:left}
+.dn{width:42px;flex:none;text-align:center;color:var(--ink);font:600 15px/1.1 var(--ser)}.dn b{display:block;font-size:25px;font-weight:600}
+.dayrow+.dayrow{border-top:1px solid var(--line)}.dayrow .g{flex:1}
+.chips{display:flex;gap:6px}
+.chips button{flex:1;min-height:46px;border-radius:12px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600;font-size:15px;padding:0}
+.chips [aria-pressed=true]{background:var(--ink);color:#fff}
+.stop{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px}
+.stop+.stop .b{border-top:1px solid var(--line);padding-top:14px}.stop+.stop time{padding-top:14px}
+.stop time{white-space:nowrap;font:600 15px/1.6 var(--ser);color:var(--ink)}
+.stop .b{display:grid;gap:9px;padding-bottom:4px;grid-template-columns:minmax(0,1fr)}
+.stop b.t{font-size:17px;display:block}
+.wear{width:100%;border:0;display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:6px 10px 6px 6px;min-height:46px;color:var(--ink);text-align:left}
+.wear img{width:56px;height:56px;border-radius:8px;object-fit:cover}.wear .g{flex:1;padding-left:4px}
+.fly{width:100%;border:0;display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--fill);border-radius:10px;padding:8px 12px;min-height:46px;text-align:left;font-weight:600}
+.look{padding:0;overflow:hidden;gap:0;width:100%;text-align:left;display:block}
+.look img{display:block;width:100%;height:122px;object-fit:cover}
+.look .row{padding:11px 14px;min-height:58px}
+.look h2{font-size:19px}
+.shot{width:100%;height:240px;object-fit:cover;border-radius:14px;display:block}
+.shotb{padding:0;border:0;background:none;width:100%}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fit{padding:0;overflow:hidden;background:var(--card);border:1.5px solid var(--line);border-radius:14px;text-align:left;display:flex;flex-direction:column;min-height:206px}
+.fit.me{border:2.5px solid var(--ink)}
+.fit .ph{height:170px;width:100%;object-fit:cover;background:var(--fill);display:grid;place-items:center;color:var(--ink);flex:none}
+.fit .c{padding:9px 12px 11px;overflow-wrap:anywhere}
+.fit.add{border:2px dashed var(--ink);background:none;align-items:center;justify-content:center;color:var(--ink);font-weight:600;gap:4px}.fit.add i{font:400 40px/1 var(--ser)}
+.who{display:grid;gap:5px;justify-items:center;align-content:center;min-height:90px;border-radius:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);font-weight:600}
+.who.no{border-style:dashed}
+.seg{display:flex;border:1.5px solid var(--ink);border-radius:12px;overflow:hidden}
+.seg button{flex:1;min-height:46px;border:0;background:var(--card);color:var(--ink);font-weight:600}
+.seg [aria-pressed=true]{background:var(--ink);color:#fff}
+.ck{width:100%;display:flex;align-items:center;gap:12px;min-height:46px;background:none;border:0;padding:0;text-align:left;flex:1}
+.ck i{width:24px;height:24px;flex:none;border:2px solid var(--ink);border-radius:7px;display:grid;place-items:center;color:transparent;font:700 15px/1 system-ui}
+.ck[aria-checked=true] i{background:var(--ink);color:#fff}.ck[aria-checked=true] span{text-decoration:line-through;opacity:.75}
+.lock{display:flex;align-items:center;gap:10px;background:var(--ink);color:#fff;border-radius:12px;padding:12px 14px;font-size:15px}
+.sum{background:var(--ink);color:#fff;border-radius:14px;padding:18px;text-align:center}.sum b{display:block;font:600 50px/1.1 var(--ser)}
+.txt{background:none;border:0;padding:6px 0;text-align:left;min-height:44px;flex:1;overflow-wrap:anywhere}
+.txt b,.txt small{display:block}small{font-size:14px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--txt);width:min(100%,480px);max-width:none;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0;overflow:auto}
+dialog::backdrop{background:#27427a99}
+@media(min-width:520px){dialog{margin:auto;border-radius:18px}}
+dialog form{padding:20px 20px calc(26px + var(--bot));display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+dialog h2{font-size:26px;flex:1}
+.f,fieldset{display:grid;gap:6px;font-weight:600;border:0;padding:0;margin:0}
+.f input,.f select,.f textarea{font-weight:400;width:100%;min-height:48px;padding:10px 13px;border:1.5px solid var(--ink);border-radius:12px;background:var(--card)}
+.f small{font-weight:400}
+textarea{min-height:110px;resize:vertical}
+input[type=file]{font-size:15px}
+.pick{position:relative;display:block;border:1.5px solid var(--line);border-radius:14px;background:var(--card);padding:11px 14px;font-weight:400}
+.pick input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pick b,.pick small{display:block}
+.pick:has(:checked){border-color:var(--ink);background:var(--fill);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick:has(:focus-visible){outline:2.5px solid var(--ink);outline-offset:2px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills label{position:relative;min-height:44px;display:flex;align-items:center;border-radius:99px;padding:0 15px;border:1.5px dashed var(--ink);color:var(--ink);background:var(--card);font-weight:600;font-size:15px}
+.pills input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.pills label:has(:checked){background:var(--ink);color:#fff;border-style:solid}
+.pills label:has(:focus-visible){outline:2.5px solid var(--ink);outline-offset:2px}
+.drop{position:relative;border:2px dashed var(--ink);border-radius:14px;background:var(--card);min-height:190px;display:grid;place-items:center;align-content:center;gap:10px;color:var(--ink);font-weight:600;padding:14px;overflow:hidden}
+.drop img{max-width:100%;max-height:260px;border-radius:10px}
+.drop input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.full{max-width:100%;border-radius:12px;justify-self:center}
+.err{color:#A3271B;font-weight:600}
+.note{white-space:pre-wrap;overflow-wrap:anywhere;font:500 18px/1.4 var(--ser)}
+.toast{position:fixed;left:50%;bottom:calc(92px + var(--bot));transform:translateX(-50%);background:var(--txt);color:#fff;padding:10px 16px;border-radius:12px;max-width:88vw;z-index:20}
+</style>
+</head>
+<body>
+<div id="demo" class="demo" role="status" hidden></div>
+<div id="app"><main class="solo"><h1>Opening…</h1></main></div>
+<dialog id="dlg"></dialog>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+/* Settings for this trip's copy of the app. The trip itself is never in this file. */
+window.APP = {
+  ns: 'savs-bach',              /* keeps this app's saved data apart from other apps on the same site */
+  crew: 'crew@example.com',     /* sign-in that sees everything */
+  bride: 'bride@example.com'    /* sign-in that never loads the crew-only side */
+};
+/* These identify the project and are public by design. firestore.rules decides who can read what. */
+window.FB_CONFIG = {
+  apiKey: 'AIzaSyAdKJtTBuaurntF_qiOZ_Ghp5JwzM_PeP4',
+  authDomain: 'savs-bach.firebaseapp.com',
+  projectId: 'savs-bach',
+  storageBucket: 'savs-bach.firebasestorage.app',
+  messagingSenderId: '980371231062',
+  appId: '1:980371231062:web:7fbfef2e70a3bc37ef86f7'
+};
+window.SEED = null;
+</script>
+<script>
+{
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const LS = { get(k){ try { return localStorage.getItem(APP.ns + ':' + k) } catch { return null } }, set(k, v){ try { localStorage.setItem(APP.ns + ':' + k, v) } catch {} }, del(k){ try { localStorage.removeItem(APP.ns + ':' + k) } catch {} } };
+const DEL = Symbol('delete');
+const FB = 'https://www.gstatic.com/firebasejs/10.14.1/';
+
+/* Two stores. `docs` is shared with everyone. `crew` is only ever filled for the crew sign-in. */
+let docs = {}, crew = {}, role = null, store = null, signOut = null, backed = false;
+let me = LS.get('me'), tab = 'weekend', day = null, look = null, page = null, seg = 'mine', editing = false;
+
+/* ---------- money: whole cents ---------- */
+function cents(v){ const n = Number(String(v).replace(/[$,\s]/g, '')); return Number.isFinite(n) ? Math.round(n * 100) : NaN }
+const fmt = c => '$' + (c % 100 ? (c / 100).toFixed(2) : c / 100);
+function shares(e){ const s = [...(e.split || [])].sort(), base = Math.floor(e.cents / s.length); let extra = e.cents - base * s.length; return Object.fromEntries(s.map(p => [p, base + (extra-- > 0 ? 1 : 0)])) }
+/* what each person owes `who` (negative: who owes them) */
+function owed(list, who){
+  const out = {};
+  for (const e of list) for (const [p, c] of Object.entries(shares(e))) {
+    if (p === e.paidBy) continue;
+    if (e.paidBy === who) out[p] = (out[p] || 0) + c; else if (p === who) out[e.paidBy] = (out[e.paidBy] || 0) - c;
+  }
+  return out;
+}
+
+/* ---------- data helpers ---------- */
+const list = (src, k) => Object.entries(src).filter(([, d]) => d.kind === k).map(([id, d]) => ({ id, ...d })).sort((a, b) => (a.sort || 0) - (b.sort || 0) || (a.id < b.id ? -1 : 1));
+const all = k => list(docs, k), sec = k => list(crew, k);
+const trip = () => docs.trip || {};
+const people = () => all('person');
+const P = id => docs[id]?.kind === 'person' ? docs[id] : null;
+const nm = id => P(id)?.name || 'Someone';
+const isBride = id => id === trip().bride;
+const others = () => people().filter(p => !isBride(p.id));
+const brideName = () => trip().nick || nm(trip().bride);
+const crewTab = () => crew.settings?.tab || 'Crew only';
+const booked = p => p.flight === 'group' || p.flight === 'own';
+const av = (id, on = true) => `<span class="av${on ? '' : ' no'}" role="img" aria-label="${esc(nm(id))}">${esc(P(id)?.open ? '?' : nm(id)[0])}</span>`;
+const days = () => all('day').sort((a, b) => a.date < b.date ? -1 : 1);
+const mins = t => { const [h, m] = (t || '99:0').split(':').map(Number); return h * 60 + m };
+const stops = d => all('stop').filter(s => s.day === d).sort((a, b) => mins(a.time) - mins(b.time) || (a.sort || 0) - (b.sort || 0));
+const fits = l => all('fit').filter(f => f.look === l && P(f.person));
+const asDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d) };
+const wd = (s, w = 'short') => asDate(s).toLocaleDateString('en-US', { weekday: w });
+const clock = t => { if (!t) return ''; const [h, m] = t.split(':').map(Number); return `${h % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''} ${h < 12 ? 'AM' : 'PM'}` };
+const img = s => /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s || '') ? s : '';
+const web = u => { try { const x = new URL(u); return /^https?:$/.test(x.protocol) ? x.href : '' } catch { return '' } };
+function until(){
+  if (!/^\d{4}-\d\d-\d\d$/.test(trip().start || '')) return '';
+  const t = new Date(), n = d => Math.round((Date.UTC(...(d.split('-').map((x, i) => i === 1 ? x - 1 : +x))) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5), a = n(trip().start), z = n(trip().end || trip().start);
+  return a > 1 ? `${a} days to go` : a === 1 ? 'Tomorrow!' : z >= 0 ? `Day ${1 - a}` : 'Take us back';
+}
+function toast(t){ const e = $('#toast'); e.textContent = t; e.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => e.hidden = true, 2600) }
+
+/* ---------- drawings ---------- */
+const ico = d => `<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+const I = {
+  weekend: ico('<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/>'),
+  outfits: ico('<path d="M9 3v4L6 20h12L15 7V3M9 7c2 2 4 2 6 0"/>'),
+  packing: ico('<rect x="5" y="8" width="14" height="12" rx="2"/><path d="M9 8V4h6v4M5 13h14"/>'),
+  crew: ico('<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>')
+};
+const DRESS = '<svg aria-hidden="true" height="112" viewBox="14 0 72 142"><path fill="#fff" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M38 8Q40 24 36 34Q42 48 40 58Q34 90 26 132Q50 140 74 132Q66 90 60 58Q58 48 64 34Q60 24 62 8Q50 26 38 8Z"/><path d="M47 60Q44 96 42 134M55 60Q58 90 62 134" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+const BEACH = `<svg aria-hidden="true" width="165" viewBox="0 0 220 160" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M82 46 L104 146"/><path d="M18 66 Q28 14 78 10 Q132 6 154 42 Q142 38 132 48 Q118 40 106 52 Q92 44 78 57 Q64 50 50 62 Q34 56 18 66 Z" fill="var(--bg)"/><path d="M78 10 Q52 28 50 62 M78 10 Q74 32 78 57 M78 10 Q98 26 106 52 M78 10 Q118 20 132 48 M78 10 L77 3"/><path d="M172 60 L190 66 Q178 112 140 122 L118 114 Q158 102 172 60 Z" fill="var(--bg)"/><path d="M177 62 L183 64 Q170 108 132 119 L125 117 Q163 104 177 62 Z" fill="currentColor" stroke="none"/><path d="M168 54 L194 63 M172 60 L148 146 M190 66 L172 150 M112 112 L176 148 M112 112 L104 132 M140 122 L196 146"/><path d="M84 148 Q104 140 124 149 M140 152 Q168 158 204 150"/><path d="M26 95 Q27 103 32.3 104 Q27 105 26 113 Q25 105 19.7 104 Q25 103 26 95" fill="currentColor" stroke="none"/><path d="M204 26 Q205 33 209.6 34 Q205 35 204 42 Q203 35 198.4 34 Q203 33 204 26" fill="currentColor" stroke="none"/><path d="M56 126 Q57 131 60.2 132 Q57 133 56 138 Q55 133 51.8 132 Q55 131 56 126" fill="currentColor" stroke="none"/></svg>`, FRAME = `<svg aria-hidden="true" class="frame" preserveAspectRatio="none" viewBox="0 0 350 372"><path d="M12.0 12.0 L18.8 7.9 L25.6 5.6 L32.4 7.2 L39.2 12.0 L46.0 16.9 L52.8 18.7 L59.5 16.5 L66.3 12.0 L73.1 8.3 L79.9 7.4 L86.7 9.1 L93.5 12.0 L100.3 14.5 L107.1 15.6 L113.9 14.7 L120.7 12.0 L127.5 8.6 L134.2 6.6 L141.0 7.8 L147.8 12.0 L154.6 16.8 L161.4 19.0 L168.2 16.9 L175.0 12.0 L181.8 7.6 L188.6 6.4 L195.4 8.5 L202.2 12.0 L209.0 14.8 L215.8 15.6 L222.5 14.5 L229.3 12.0 L236.1 9.2 L242.9 7.6 L249.7 8.5 L256.5 12.0 L263.3 16.3 L270.1 18.6 L276.9 16.9 L283.7 12.0 L290.5 7.1 L297.2 5.5 L304.0 7.7 L310.8 12.0 L317.6 15.4 L324.4 16.3 L331.2 14.7 L338.0 12.0 L342.1 19.2 L344.4 26.5 L342.8 33.8 L338.0 41.0 L333.1 48.2 L331.3 55.5 L333.5 62.8 L338.0 70.0 L341.7 77.2 L342.6 84.5 L340.9 91.8 L338.0 99.0 L335.5 106.2 L334.4 113.5 L335.3 120.8 L338.0 128.0 L341.4 135.2 L343.4 142.5 L342.2 149.8 L338.0 157.0 L333.2 164.2 L331.0 171.5 L333.1 178.8 L338.0 186.0 L342.4 193.2 L343.6 200.5 L341.5 207.8 L338.0 215.0 L335.2 222.2 L334.4 229.5 L335.5 236.8 L338.0 244.0 L340.8 251.2 L342.4 258.5 L341.5 265.8 L338.0 273.0 L333.7 280.2 L331.4 287.5 L333.1 294.8 L338.0 302.0 L342.9 309.2 L344.5 316.5 L342.3 323.8 L338.0 331.0 L334.6 338.2 L333.7 345.5 L335.3 352.8 L338.0 360.0 L331.2 364.1 L324.4 366.4 L317.6 364.8 L310.8 360.0 L304.0 355.1 L297.2 353.3 L290.5 355.5 L283.7 360.0 L276.9 363.7 L270.1 364.6 L263.3 362.9 L256.5 360.0 L249.7 357.5 L242.9 356.4 L236.1 357.3 L229.3 360.0 L222.5 363.4 L215.8 365.4 L209.0 364.2 L202.2 360.0 L195.4 355.2 L188.6 353.0 L181.8 355.1 L175.0 360.0 L168.2 364.4 L161.4 365.6 L154.6 363.5 L147.8 360.0 L141.0 357.2 L134.2 356.4 L127.5 357.5 L120.7 360.0 L113.9 362.8 L107.1 364.4 L100.3 363.5 L93.5 360.0 L86.7 355.7 L79.9 353.4 L73.1 355.1 L66.3 360.0 L59.5 364.9 L52.8 366.5 L46.0 364.3 L39.2 360.0 L32.4 356.6 L25.6 355.7 L18.8 357.3 L12.0 360.0 L7.9 352.8 L5.6 345.5 L7.2 338.2 L12.0 331.0 L16.9 323.8 L18.7 316.5 L16.5 309.2 L12.0 302.0 L8.3 294.8 L7.4 287.5 L9.1 280.2 L12.0 273.0 L14.5 265.8 L15.6 258.5 L14.7 251.2 L12.0 244.0 L8.6 236.8 L6.6 229.5 L7.8 222.2 L12.0 215.0 L16.8 207.8 L19.0 200.5 L16.9 193.2 L12.0 186.0 L7.6 178.8 L6.4 171.5 L8.5 164.2 L12.0 157.0 L14.8 149.8 L15.6 142.5 L14.5 135.2 L12.0 128.0 L9.2 120.8 L7.6 113.5 L8.5 106.2 L12.0 99.0 L16.3 91.8 L18.6 84.5 L16.9 77.2 L12.0 70.0 L7.1 62.8 L5.5 55.5 L7.7 48.2 L12.0 41.0 L15.4 33.8 L16.3 26.5 L14.7 19.2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const hero = foot => `<section class="hero">${FRAME}<h1>${esc(trip().eyebrow || '')}<span>${esc(trip().title || 'Bachelorette Weekend')}</span></h1>${BEACH}<p>${foot}</p></section>`;
+
+/* ---------- screens ---------- */
+const back = (l, a = 'back') => `<button class="back" data-a="${a}">‹ ${esc(l)}</button>`;
+const chev = '<span aria-hidden="true">›</span>';
+function weekend(){
+  return `<button class="mebtn" data-a="me" aria-label="Your details">${av(me)}</button>${hero(`${esc(trip().place || '')}<br>${esc(until() || trip().dates || '')}`)}
+  <section class="card list">${days().map(d => `<button class="dayrow" data-a="day" data-id="${esc(d.date)}"><span class="dn">${wd(d.date)}<b>${asDate(d.date).getDate()}</b></span><span class="g">${esc(d.title)}</span>${chev}</button>`).join('') || '<p style="padding:12px 0">No days yet.</p>'}</section>`;
+}
+function flightBox(leg){
+  const p = P(me), t = leg === 'home' ? p.home : p.out;
+  return `<button class="fly" data-a="me"><span>Your flight${p.flight === 'own' && t ? `<small style="display:block;font-weight:400">${esc(t)}</small>` : ''}</span><span class="tag${booked(p) ? ' ok' : ''}">${p.flight === 'own' ? 'Your own' : booked(p) ? 'Booked' : 'Not booked'}</span></button>
+  <p class="sm">Everyone else</p><div class="faces">${people().filter(x => x.id !== me).map(x => av(x.id, booked(x))).join('')}</div>`;
+}
+function foodBox(){
+  const x = people().filter(p => p.food);
+  return `<div style="background:var(--fill);border-radius:10px;padding:10px 12px;display:grid;gap:4px;overflow-wrap:anywhere"><b>Food allergies</b>${x.map(p => `<span>${esc(p.name)}: ${esc(p.food)}</span>`).join('') || '<span>None added yet</span>'}<button class="txt" style="color:var(--ink);font-weight:600;padding:0;justify-self:start" data-a="me">${P(me).food ? 'Change mine' : 'Add mine'}</button></div>`;
+}
+function dayPage(){
+  const d = days().find(x => x.date === day); if (!d) { day = null; return weekend() }
+  const ss = stops(day);
+  return `${back('Weekend')}<div class="chips">${days().map(x => `<button data-a="day" data-id="${esc(x.date)}" aria-pressed="${x.date === day}">${wd(x.date)}</button>`).join('')}</div><h1>${wd(day, 'long')}</h1>
+  <section class="card">${ss.map(s => { const l = docs[s.look]?.kind === 'look' ? docs[s.look] : null; return `<div class="stop"><time>${esc(clock(s.time))}</time><div class="b"><div class="row" style="align-items:flex-start"><div class="g"><b class="t">${esc(s.title)}</b>${s.note ? `<small>${esc(s.note)}</small>` : ''}</div>${editing ? `<button class="btn sm" data-a="stop" data-id="${esc(s.id)}">Edit</button>` : ''}</div>${s.confirm ? '<div><span class="tag">To confirm</span></div>' : ''}${s.flight ? flightBox(s.flight) : ''}${s.food ? foodBox() : ''}${l ? `<button class="wear" data-a="look" data-id="${esc(s.look)}">${img(l.img) ? `<img src="${img(l.img)}" alt="">` : ''}<span class="g">${esc(l.sub)}</span>${chev}</button>` : ''}</div></div>` }).join('') || '<p>Nothing planned yet.</p>'}</section>
+  ${editing ? `<button class="btn dash" data-a="stop">Add something</button>` : ''}<button class="btn" data-a="editing">${editing ? 'Done editing' : 'Edit this day'}</button>`;
+}
+function outfits(){
+  if (look && docs[look]) return lookPage();
+  return `<header><h1>Outfits</h1><p class="sub">Tap a look to see who’s wearing what.</p></header>${all('look').map(l => { const f = fits(l.id), mine = f.some(x => x.person === me);
+    return `<button class="card look" data-a="look" data-id="${esc(l.id)}">${img(l.img) ? `<img src="${img(l.img)}" alt="" style="object-position:${esc(l.pos || '50% 12%')}">` : ''}<span class="row"><span class="g"><h2>${esc(l.title)}</h2><span class="sm">${esc(l.sub)}</span></span><span class="sm" style="color:var(--ink)">${mine ? 'You’re in' : f.length ? `${f.length} in` : ''}</span>${chev}</span></button>` }).join('')}`;
+}
+function lookPage(){
+  const l = docs[look], f = fits(look).sort((a, b) => (b.person === me) - (a.person === me)), mine = f.some(x => x.person === me);
+  return `${back('Outfits', 'outfits')}${img(l.img) ? `<button class="shotb" data-a="board" aria-label="See the whole mood board"><img class="shot" src="${img(l.img)}" alt="Mood board for ${esc(l.title)}" style="object-position:${esc(l.pos || '50% 12%')}"></button>` : ''}
+  <header><h1>${esc(l.title)}</h1><p class="sub">${esc(l.sub)}${l.when ? `. ${esc(l.when)}` : ''}</p></header><h2>${f.length} of ${people().length} are in</h2>
+  <div class="grid">${mine ? '' : '<button class="fit add" data-a="fit"><i aria-hidden="true">+</i>Add yours</button>'}${f.map(x => `<button class="fit${x.person === me ? ' me' : ''}" data-a="${x.person === me ? 'fit' : 'seefit'}" data-id="${esc(x.id)}">${img(x.img) ? `<img class="ph" src="${img(x.img)}" alt="${esc(x.what)}">` : `<span class="ph">${DRESS}</span>`}<span class="c"><b>${x.person === me ? 'You' : esc(nm(x.person))}</b><small style="display:block">${esc(x.what)}</small></span></button>`).join('')}</div>`;
+}
+const tickId = () => 'ticks-' + me;
+const box = (on, a, id, label) => `<button class="ck" role="checkbox" aria-checked="${!!on}" data-a="${a}" data-id="${esc(id)}"><i aria-hidden="true">✓</i><span>${label}</span></button>`;
+function packing(){
+  const s = `<div class="seg"><button data-a="seg" data-id="mine" aria-pressed="${seg === 'mine'}">My list</button><button data-a="seg" data-id="group" aria-pressed="${seg === 'group'}">For the group</button></div>`;
+  if (seg === 'group') {
+    const g = all('gear').filter(x => x.shared);
+    return `<header><h1>Packing</h1><p class="sub">One person brings each of these.</p></header>${s}<section class="card list">${g.map(x => `<div class="row"><button class="txt" data-a="gear" data-id="${esc(x.id)}"><b>${esc(x.title)}</b><small>${P(x.owner) ? esc(x.owner === me ? 'You’re bringing it' : nm(x.owner) + ' is bringing it') : 'Nobody has it yet'}</small></button>${P(x.owner) ? av(x.owner) : `<button class="btn sm dash" data-a="claimgear" data-id="${esc(x.id)}">I’ll bring it</button>`}</div>`).join('') || '<p style="padding:12px 0">Nothing here yet.</p>'}</section><button class="btn" data-a="gear" data-k="shared">Add something</button>`;
+  }
+  const t = docs[tickId()]?.done || {}, base = (trip().packList || []).filter(x => !(isBride(me) ? x.crew : x.bride)), mine = all('gear').filter(x => !x.shared && x.owner === me);
+  const items = [...base.map(x => ({ ...x, on: t[x.id] })), ...mine.map(x => ({ ...x, section: 'Added by you', on: x.done, own: true }))], secs = {};
+  for (const x of items) (secs[x.section || 'Extras'] ??= []).push(x);
+  return `<header><h1>Packing</h1><p class="sub">${items.filter(x => x.on).length} of ${items.length} packed. Only you tick your list.</p></header>${s}${Object.entries(secs).map(([h, xs]) => `<section class="card"><h2>${esc(h)}</h2><div class="list">${xs.map(x => `<div class="row" style="padding:0;gap:6px">${box(x.on, x.own ? 'tickown' : 'tick', x.id, esc(x.title))}${x.own ? `<button class="btn sm" style="border:0" data-a="gear" data-id="${esc(x.id)}">Edit</button>` : ''}</div>`).join('')}</div></section>`).join('')}<button class="btn" data-a="gear">Add to my list</button>`;
+}
+const net = () => Object.entries(owed(sec('expense'), me)).filter(([p, c]) => c && P(p));
+const sumLine = () => { const n = net().reduce((a, [, c]) => a + c, 0); return n > 0 ? ['You’re owed', n] : n < 0 ? ['You owe', -n] : ['You’re all even', 0] };
+function crewPage(){
+  if (page === 'money') return money();
+  if (page === 'notes') return notes();
+  const [w, c] = sumLine(), ns = sec('note'), mine = ns.some(n => n.person === me), b = esc(brideName());
+  return `<div class="lock">${I.crew}<span>${b} doesn’t have this tab.</span></div><h1>${esc(crewTab())}</h1>
+  <button class="card row" style="display:flex;text-align:left" data-a="page" data-id="money"><span class="g"><h2>Money</h2>${sec('expense').length ? w + (c ? ' ' + fmt(c) : '') : 'No costs yet'}</span>${chev}</button>
+  <section class="card"><h2>Surprises</h2>${sec('surprise').length ? `<div class="list">${sec('surprise').map(s => `<div class="row" style="padding:8px 0"><button class="txt" data-a="surprise" data-id="${esc(s.id)}"><b style="${s.done ? 'text-decoration:line-through' : ''}">${esc(s.title)}</b><small>${esc(s.done ? 'Done' : s.note || (P(s.owner) ? nm(s.owner) + ' has it' : 'Nobody has it yet'))}</small></button>${P(s.owner) ? (s.owner === me && !s.done ? `<button class="btn sm" data-a="did" data-id="${esc(s.id)}">Done</button>` : '') + av(s.owner) : `<button class="btn sm dash" data-a="claim" data-id="${esc(s.id)}">I’ll do it</button>`}</div>`).join('')}</div>` : `<p>Ideas ${b} shouldn’t see go here.</p>`}<button class="btn" data-a="surprise">Add a surprise</button></section>
+  <section class="card"><h2>Favorite thing about ${b}</h2><p>${ns.length} of ${others().length} written${ns.length ? ': ' + ns.map(n => esc(n.person === me ? 'you' : nm(n.person))).join(', ') : ''}.</p><button class="btn${mine ? '' : ' pri'}" data-a="note">${mine ? 'Edit mine' : 'Write mine'}</button>${ns.length ? '<button class="btn" data-a="page" data-id="notes">Read them out</button>' : ''}</section>`;
+}
+const notes = () => `${back(crewTab(), 'crew')}<h1>Favorite thing about ${esc(brideName())}</h1>${sec('note').map(n => `<section class="card"><p class="note">${esc(n.text)}</p><p class="sm">${esc(nm(n.person))}</p></section>`).join('')}`;
+function money(){
+  const ex = sec('expense'), [w, c] = sumLine(), v = seg === 'costs' ? 'costs' : 'owes';
+  const head = `${back(crewTab(), 'crew')}<h1>Money</h1><div class="seg"><button data-a="seg" data-id="owes" aria-pressed="${v === 'owes'}">Who owes who</button><button data-a="seg" data-id="costs" aria-pressed="${v === 'costs'}">Every cost</button></div>`;
+  const add = '<button class="btn pri" data-a="expense">Add a cost</button>' + (trip().gift ? `<p class="sm">${esc(trip().gift)}</p>` : '');
+  if (v === 'costs') { const real = ex.filter(e => !e.payment), tot = real.reduce((a, e) => a + e.cents, 0);
+    return head + ex.slice().reverse().map(e => { const each = Object.values(shares(e)), lo = Math.min(...each);
+      return `<button class="card" style="text-align:left" data-a="expense" data-id="${esc(e.id)}">${e.payment ? `<span class="row"><span class="g">${esc(e.paidBy === me ? 'You' : nm(e.paidBy))} paid ${esc(e.split[0] === me ? 'you' : nm(e.split[0]))} back</span><b>${fmt(e.cents)}</b></span>` : `<span class="row"><h2 class="g">${esc(e.title)}</h2><b>${fmt(e.cents)}</b></span><span class="row">${av(e.paidBy)}<span class="g">${esc(e.paidBy === me ? 'You' : nm(e.paidBy))} paid</span><span class="sm">${Math.max(...each) === lo ? '' : 'about '}${fmt(lo)} each, ${each.length} way${each.length > 1 ? 's' : ''}</span></span>`}</button>` }).join('') + (real.length ? `<p class="row"><b class="g">Total so far</b><b>${fmt(tot)}</b></p>` : '<p>No costs yet. Add the first one and it splits itself.</p>') + add }
+  return head + `<section class="sum">${w}${c ? `<b>${fmt(c)}</b>` : ''}</section>${net().length ? `<section class="card list">${net().sort((a, b) => a[1] - b[1]).map(([p, x]) => `<div class="row"><div class="g"><b>${esc(nm(p))}</b><br><small>${x > 0 ? 'owes you' : 'you owe'}</small></div><b>${fmt(Math.abs(x))}</b><button class="btn sm" data-a="settle" data-id="${esc(p)}" data-c="${x}">Mark paid</button></div>`).join('')}</section>` : ''}` + add;
+}
+function gate(){
+  return `<main class="solo"><header><h1>Choose your name</h1><p class="sub">You only do this once.</p></header><div class="grid">${others().map(p => `<button class="who${p.open ? ' no' : ''}" data-a="iam" data-id="${esc(p.id)}">${av(p.id, !p.open)}${esc(p.name)}</button>`).join('')}</div></main>`;
+}
+const importForm = (h, t) => `<h1>${h}</h1><p>${t}</p><label class="f">Choose the plan file<input id="planfile" type="file" accept=".json,application/json,text/plain"></label><label class="f">Or paste it<textarea id="plantext" rows="5"></textarea></label><p class="err" role="alert" hidden></p><button class="btn pri">Load the plan</button>`;
+const V = { weekend: () => day ? dayPage() : weekend(), outfits, packing, crew: crewPage };
+function render(){
+  if (!store) return;
+  const app = $('#app');
+  if (!people().length) {
+    if ($('#plantext')) return;
+    app.innerHTML = !backed ? '<main class="solo"><h1>Loading…</h1><p>The first time needs a signal.</p></main>' : role === 'bride' ? '<main class="solo"><h1>Almost ready</h1><p>The plan isn’t in yet. Check back soon.</p></main>' : `<main class="solo"><form data-f="import" style="display:grid;gap:14px">${importForm('Load the trip', 'One person does this, once.')}</form></main>`;
+    return;
+  }
+  if (role === 'bride') me = trip().bride; else if (isBride(me)) me = null;
+  if (!P(me)) { app.innerHTML = gate(); return }
+  if (role === 'bride' && tab === 'crew') tab = 'weekend';
+  const T = [['weekend', 'Weekend'], ['outfits', 'Outfits'], ['packing', 'Packing'], ...(role === 'crew' ? [['crew', crewTab()]] : [])];
+  app.innerHTML = `<main>${V[tab]()}</main><nav aria-label="Sections">${T.map(([k, l]) => `<button data-a="tab" data-id="${k}"${k === tab ? ' aria-current="page"' : ''}>${I[k]}<span>${esc(l)}</span></button>`).join('')}</nav>`;
+}
+
+/* ---------- sheets ---------- */
+let saving = null, removing = null, photo = null;
+function sheet(title, body, save, del, label = 'Save'){
+  saving = save; removing = del;
+  $('#dlg').innerHTML = `<form><div class="row"><h2>${esc(title)}</h2><button type="button" class="btn sm" data-a="close">${save ? 'Cancel' : 'Close'}</button></div>${body}<p class="err" role="alert" hidden></p>${save ? `<button class="btn pri">${label}</button>` : ''}${del ? '<button type="button" class="btn bad" data-a="del">Delete</button>' : ''}</form>`;
+  if (!$('#dlg').open) $('#dlg').showModal(); $('#dlg').scrollTop = 0;
+}
+const inp = (n, l, v, x = '', h = '') => `<label class="f">${l}${h ? `<small>${h}</small>` : ''}<input id="f-${n}" name="${n}" value="${esc(v)}" ${x}></label>`;
+const sel = (n, l, v, o) => `<label class="f">${l}<select id="f-${n}" name="${n}">${o.map(([k, t]) => `<option value="${esc(k)}"${k === (v || '') ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>`;
+const pick = (n, v, on, t, s) => `<label class="pick"><input type="radio" name="${n}" value="${v}"${on ? ' checked' : ''}><b>${t}</b><small>${esc(s)}</small></label>`;
+const pill = (type, n, v, on, t) => `<label><input type="${type}" name="${n}" value="${esc(v)}"${on ? ' checked' : ''}>${esc(t)}</label>`;
+const g = (f, k) => String(f.get(k) || '').trim();
+const F = {
+  me(id, first){ const p = P(id), fl = trip().flights || {};
+    sheet(first ? (p.open ? 'Hi!' : `Hi ${p.name}!`) : 'Your details', (p.open || !first ? inp('name', 'Your name', p.open ? '' : p.name, 'required maxlength=30 autocomplete=given-name') : '') +
+      `<fieldset><legend>Booked your flight?</legend>${pick('flight', 'group', p.flight === 'group', 'Yes, the group flight', fl.short || 'Same as everyone')}${pick('flight', 'own', p.flight === 'own', 'Yes, a different flight', 'Add your times below')}${pick('flight', 'no', !booked(p), 'Not yet', 'Change this when you do')}</fieldset>
+      <div id="own" style="display:grid;gap:14px"${p.flight === 'own' ? '' : ' hidden'}>${inp('out', 'Flight there', p.out, 'maxlength=80 placeholder="Airline, number, times"')}${inp('home', 'Flight home', p.home, 'maxlength=80 placeholder="Airline, number, times"')}</div>` +
+      inp('food', 'Any food allergies?', p.food, 'maxlength=120 placeholder="None"', 'Everyone in the app can see this.') +
+      (first ? '' : `${foodList()}<button type="button" class="btn" data-a="settings">App settings</button>`),
+      f => { const o = { flight: g(f, 'flight'), out: g(f, 'out'), home: g(f, 'home'), food: g(f, 'food') }; if (f.has('name')) { o.name = g(f, 'name'); if (!o.name) return 'Add your name.'; o.open = false }
+        me = id; LS.set('me', id); store.patch('planner', id, o); if (first) { tab = 'weekend'; day = null } render() }, null, first ? 'Let’s go' : 'Save') },
+  stop(id){ const s = docs[id] || { day };
+    sheet(id ? 'Edit' : 'Add something', inp('title', 'What', s.title, 'required maxlength=80') + inp('time', 'Time', s.time, 'type=time') + inp('note', 'Details', s.note, 'maxlength=160') + sel('day', 'Day', s.day, days().map(d => [d.date, wd(d.date, 'long')])) + sel('look', 'Outfit', s.look, [['', 'None'], ...all('look').map(l => [l.id, l.title])]) + `<div class="pills">${pill('checkbox', 'confirm', 'on', s.confirm, 'Still to confirm')}</div>`,
+      f => { if (!g(f, 'title')) return 'Say what it is.'; const o = { title: g(f, 'title'), time: g(f, 'time'), note: g(f, 'note'), day: g(f, 'day'), look: g(f, 'look'), confirm: f.has('confirm') }; day = o.day; save('planner', id, 'stop', o) }, id && ['planner', id]) },
+  fit(){ const id = `fit-${look}-${me}`, x = docs[id] || {}; photo = img(x.img);
+    sheet(x.what ? 'Your look' : 'Add your look', `<label class="drop"><span id="ph" style="display:grid;justify-items:center;gap:10px">${phView()}</span><input type="file" id="photo" accept="image/*" aria-label="Choose a photo"></label><p class="sm">A mirror pic or a screenshot from the store both work.</p>` + inp('what', 'What is it?', x.what, 'required maxlength=60') + inp('link', 'Link, if you want to share it', x.link, 'inputmode=url maxlength=600 placeholder="Paste a link"'),
+      f => { let l = g(f, 'link'); if (l && !/^https?:/i.test(l)) l = 'https://' + l; if (l && !web(l)) return 'That link doesn’t look right.'; if (!g(f, 'what')) return 'Say what it is.'; if (photo === 'wait') return 'The photo is still loading. Try again in a second.'; store.set('planner', id, { kind: 'fit', look, person: me, what: g(f, 'what'), link: l && web(l), img: photo || '', sort: x.sort || Date.now() }) }, x.what && ['planner', id], x.what ? 'Save' : 'Add my look') },
+  gear(id, k){ const x = docs[id] || { shared: k === 'shared' };
+    sheet(id ? 'Edit' : x.shared ? 'Add for the group' : 'Add to my list', inp('title', 'What', x.title, 'required maxlength=80') + (x.shared ? sel('owner', 'Who’s bringing it', x.owner, [['', 'Nobody yet'], ...people().map(p => [p.id, p.name])]) : ''),
+      f => { if (!g(f, 'title')) return 'Say what it is.'; save('planner', id, 'gear', { title: g(f, 'title'), shared: !!x.shared, owner: x.shared ? g(f, 'owner') : me }) }, id && ['planner', id]) },
+  surprise(id){ const s = crew[id] || {};
+    sheet(id ? 'Edit surprise' : 'Add a surprise', inp('title', 'What', s.title, 'required maxlength=80') + inp('note', 'Details', s.note, 'maxlength=200') + sel('owner', 'Who’s on it', s.owner, [['', 'Nobody yet'], ...others().map(p => [p.id, p.name])]) + (id ? `<div class="pills">${pill('checkbox', 'done', 'on', s.done, 'Done')}</div>` : ''),
+      f => { if (!g(f, 'title')) return 'Say what it is.'; save('crew', id, 'surprise', { title: g(f, 'title'), note: g(f, 'note'), owner: g(f, 'owner'), done: f.has('done') }) }, id && ['crew', id]) },
+  note(){ const id = 'note-' + me, n = crew[id];
+    sheet('Favorite thing about ' + brideName(), `<label class="f">Yours<textarea id="f-text" name="text" rows="6" maxlength="1500" required>${esc(n?.text)}</textarea></label><p class="sm">The rest of the crew can read this. ${esc(brideName())} can’t.</p>`, f => { if (!g(f, 'text')) return 'Write something first.'; store.set('crew', id, { kind: 'note', person: me, text: g(f, 'text'), sort: n?.sort || Date.now() }) }, n && ['crew', id]) },
+  expense(id){ const e = crew[id] || {}; if (e.payment) return sheet('Paid back', `<p>${esc(nm(e.paidBy))} paid ${esc(nm(e.split[0]))} ${fmt(e.cents)}.</p>`, null, ['crew', id]);
+    const s = e.split || others().map(p => p.id);
+    sheet(id ? 'Edit cost' : 'Add a cost', inp('title', 'What was it?', e.title, 'required maxlength=80') + inp('amt', 'How much, in dollars?', e.cents ? (e.cents / 100).toFixed(2) : '', 'required inputmode=decimal placeholder="84.00"') + sel('paidBy', 'Who paid?', e.paidBy || me, others().map(p => [p.id, p.id === me ? 'Me' : p.name])) +
+      `<fieldset><legend>Split between</legend><div class="pills">${[...others(), ...people().filter(p => isBride(p.id))].map(p => pill('checkbox', 'split', p.id, s.includes(p.id), p.id === me ? 'Me' : p.name)).join('')}</div></fieldset><p class="sm">${esc(brideName())} is left out unless you tap that name.</p>`,
+      f => { const c = cents(f.get('amt')), sp = f.getAll('split'); if (!g(f, 'title')) return 'Say what it was.'; if (!(c > 0)) return 'Enter an amount above zero, like 42.50.'; if (!sp.length) return 'Pick at least one person.'; save('crew', id, 'expense', { title: g(f, 'title'), cents: c, paidBy: g(f, 'paidBy'), split: sp }) }, id && ['crew', id]) }
+};
+const foodList = () => { const x = people().filter(p => p.food); return x.length ? `<div class="card"><b>Food allergies</b>${x.map(p => `<span>${esc(p.name)}: ${esc(p.food)}</span>`).join('')}</div>` : '' };
+const phView = () => photo && photo !== 'wait' ? `<img src="${photo}" alt="Your photo">Change photo` : photo === 'wait' ? 'Loading photo…' : `<span style="font:400 40px/1 var(--ser)">+</span>Add a photo`;
+function save(col, id, kind, o){
+  const src = col === 'crew' ? crew : docs;
+  if (id) { if (!src[id]) return void toast('Someone deleted that while you were editing.'); store.patch(col, id, o) }
+  else store.set(col, uid(), { kind, sort: Date.now(), ...o });
+}
+/* photos are shrunk on the phone so each one fits in the shared plan */
+async function shrink(file){
+  const url = URL.createObjectURL(file);
+  try {
+    const im = new Image(); im.src = url; await im.decode();
+    for (let max = 1000, q = .8; max > 300; max *= .75, q -= .06) {
+      const k = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(im.naturalWidth * k); c.height = Math.round(im.naturalHeight * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+      const d = c.toDataURL('image/jpeg', q); if (d.length < 260000) return d;
+    }
+    throw 0;
+  } finally { URL.revokeObjectURL(url) }
+}
+
+/* ---------- actions ---------- */
+const top0 = () => { render(); scrollTo(0, 0) };
+const A = {
+  tab(d){ tab = d.id; day = look = page = null; editing = false; seg = 'mine'; top0() },
+  day(d){ day = d.id; editing = false; top0() },
+  back(){ day = null; editing = false; top0() },
+  editing(){ editing = !editing; render() },
+  look(d){ tab = 'outfits'; look = d.id; day = null; top0() },
+  outfits(){ look = null; top0() },
+  crew(){ page = null; top0() },
+  page(d){ page = d.id; seg = 'owes'; top0() },
+  seg(d){ seg = d.id; render() },
+  iam(d){ F.me(d.id, true) }, me(){ F.me(me) },
+  stop(d){ F.stop(d.id) }, fit(){ F.fit() }, gear(d){ F.gear(d.id, d.k) }, surprise(d){ F.surprise(d.id) }, note(){ F.note() }, expense(d){ F.expense(d.id) },
+  board(){ sheet(docs[look].title, `<img class="full" src="${img(docs[look].img)}" alt="Mood board">`, null) },
+  seefit(d){ const x = docs[d.id]; if (x) sheet(nm(x.person), `${img(x.img) ? `<img class="full" src="${img(x.img)}" alt="${esc(x.what)}">` : ''}<p>${esc(x.what)}</p>${web(x.link) ? `<a class="btn" href="${esc(web(x.link))}" target="_blank" rel="noopener noreferrer">Open the link</a>` : ''}`, null) },
+  tick(d){ const on = docs[tickId()]?.done?.[d.id]; docs[tickId()] ? store.patch('planner', tickId(), { ['done.' + d.id]: on ? DEL : true }) : store.set('planner', tickId(), { kind: 'ticks', done: { [d.id]: true } }) },
+  tickown(d){ store.patch('planner', d.id, { done: !docs[d.id].done }) },
+  claimgear(d){ store.patch('planner', d.id, { owner: me }); toast('It’s yours') },
+  claim(d){ store.patch('crew', d.id, { owner: me }); toast('It’s yours') },
+  did(d){ store.patch('crew', d.id, { done: true }) },
+  settle(d){ const c = +d.c, from = c > 0 ? d.id : me, to = c > 0 ? me : d.id;
+    sheet('Mark as paid', `<p>${from === me ? 'You' : esc(nm(from))} paid ${to === me ? 'you' : esc(nm(to))} <b>${fmt(Math.abs(c))}</b>? The app only keeps track. Send the money itself on Venmo or however you like.</p>`, () => save('crew', null, 'expense', { payment: true, title: 'Paid back', paidBy: from, split: [to], cents: Math.abs(c) }), null, 'Yes, it’s paid') },
+  settings(){ sheet('App settings', `${role === 'crew' ? '<button type="button" class="btn" data-a="switch">I’m someone else</button><button type="button" class="btn" data-a="tabname">Rename the crew-only tab</button><button type="button" class="btn" data-a="update">Load a plan update</button><button type="button" class="btn" data-a="backup">Copy a backup</button>' : ''}${signOut ? '<button type="button" class="btn" data-a="out">Sign out on this phone</button>' : ''}`, null) },
+  switch(){ $('#dlg').close(); me = null; LS.del('me'); top0() },
+  tabname(){ sheet('Rename the tab', inp('tab', 'Tab name', crewTab(), 'required maxlength=14'), f => { const t = g(f, 'tab'); if (!t) return 'Give it a name.'; store.set('crew', 'settings', { ...crew.settings, kind: 'settings', tab: t }) }) },
+  update(){ sheet('Load a plan update', importForm('', 'This adds anything new and fills in blanks. It never replaces what people entered.').replace('<h1></h1>', '').replace(/<p class="err".*$/s, ''), () => load(), null, 'Load it') },
+  async backup(){ const slim = o => Object.fromEntries(Object.entries(o).map(([k, { img, ...d }]) => [k, d])); try { await navigator.clipboard.writeText(JSON.stringify({ shared: slim(docs), crew: slim(crew) })); toast('Copied, without photos') } catch { toast('Couldn’t copy on this phone') } },
+  out(){ $('#dlg').close(); signOut() },
+  as(d){ demoRole(d.id) },
+  close(){ $('#dlg').close() },
+  del(d, el){ if (!el.dataset.sure) { el.dataset.sure = 1; el.textContent = 'Tap again to delete'; return } const r = removing; $('#dlg').close(); store.del(...r); toast('Deleted') }
+};
+document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a]?.(b.dataset, b) });
+let plan = '';
+document.addEventListener('change', async e => {
+  const t = e.target;
+  if (t.name === 'flight') $('#own').hidden = t.value !== 'own';
+  if (t.id === 'planfile') plan = t.files[0] ? await t.files[0].text() : '';
+  if (t.id === 'photo' && t.files[0]) {
+    const old = photo, show = () => { const p = $('#ph'); if (p) p.innerHTML = phView() }; photo = 'wait'; show();
+    try { photo = await shrink(t.files[0]) } catch { photo = old; toast('That photo didn’t open. Try a screenshot of it.') } show();
+  }
+});
+function load(){
+  let j; try { j = JSON.parse(plan || $('#plantext').value.replace(/[\u201c\u201d]/g, '"')) } catch { return 'That isn’t the whole plan. Choose the file, or copy all of it.' }
+  if (!j?.shared || (!people().length && !Object.values(j.shared).some(x => x?.kind === 'person'))) return 'That file isn’t a trip plan.';
+  for (const [col, src] of [['planner', docs], ['crew', crew]]) for (const [id, d] of Object.entries((col === 'crew' ? j.crew : j.shared) || {})) {
+    if (!src[id]) { store.set(col, id, d); continue }
+    const miss = Object.fromEntries(Object.entries(d).filter(([k]) => src[id][k] === undefined || src[id][k] === '')); if (Object.keys(miss).length) store.patch(col, id, miss);
+  }
+  plan = ''; if ($('#plantext')) $('#plantext').id = 'done'; render(); toast('Plan loaded'); return '';
+}
+document.addEventListener('submit', async e => {
+  e.preventDefault(); const f = e.target, err = $('.err', f), say = m => { err.textContent = m; err.hidden = false };
+  if (f.closest('dialog')) { const m = saving?.(new FormData(f)); if (m) say(m); else $('#dlg').close(); return }
+  if (f.dataset.f === 'import') { const m = load(); if (m) say(m); return }
+  if (f.dataset.f === 'login') { const b = $('button', f); b.disabled = true; err.hidden = true; const m = await login($('#pass').value.trim()); b.disabled = false; if (m) say(m) }
+});
+
+/* ---------- storage ---------- */
+function apply(d, o){ for (const [k, v] of Object.entries(o)) { const p = k.split('.'); let t = d; while (p.length > 1) t = t[p.shift()] ??= {}; v === DEL ? delete t[p[0]] : t[p[0]] = v } }
+let login = null, demoRole = null;
+function startDemo(){
+  const D = JSON.parse(JSON.stringify(window.SEED || { shared: {}, crew: {} })), src = c => c === 'crew' ? D.crew : D.shared; let crewMe = null;
+  backed = true;
+  store = { set(c, id, d){ src(c)[id] = d; render() }, patch(c, id, o){ apply(src(c)[id], o); render() }, del(c, id){ delete src(c)[id]; render() } };
+  demoRole = r => {
+    if (role === 'crew') crewMe = me;
+    role = r; docs = D.shared; crew = r === 'crew' ? D.crew : {}; me = crewMe; tab = 'weekend'; day = look = page = null;
+    const s = $('#demo'); s.hidden = false; s.innerHTML = `<span>Preview, nothing is saved</span>${D.shared.trip ? `<button data-a="as" data-id="${r === 'crew' ? 'bride' : 'crew'}">See it as ${r === 'crew' ? esc(brideName()) : 'the crew'}</button>` : ''}`;
+    top0();
+  };
+  me = null; demoRole('crew');
+}
+function loginScreen(m = ''){ store = null; $('#app').innerHTML = `<main class="solo">${FRAME ? `<section class="hero">${FRAME}<h1><span>Bachelorette Weekend</span></h1>${BEACH}</section>` : ''}<form data-f="login" style="display:grid;gap:14px"><label class="f">Passcode<input id="pass" type="password" autocomplete="current-password" required></label><p class="err" role="alert"${m ? '' : ' hidden'}>${esc(m)}</p><button class="btn pri">Open the weekend</button></form></main>` }
+async function startFirebase(cfg){
+  let X, U, S;
+  try { [X, U, S] = await Promise.all(['app', 'auth', 'firestore'].map(m => import(FB + `firebase-${m}.js`))) }
+  catch { $('#app').innerHTML = '<main class="solo"><h1>No connection</h1><p>The app needs a signal the first time it opens. Reconnect, then reopen it.</p></main>'; return }
+  const fb = X.initializeApp(cfg, APP.ns), auth = U.getAuth(fb);
+  const db = S.initializeFirestore(fb, { localCache: S.persistentLocalCache({ tabManager: S.persistentMultipleTabManager() }) });
+  const ref = (c, id) => S.doc(db, c, id);
+  const bad = e => toast(e.code === 'permission-denied' ? 'That change was refused.' : 'That change didn’t save. Try again.');
+  const conv = o => Object.fromEntries(Object.entries(o).map(([k, v]) => [k, v === DEL ? S.deleteField() : v]));
+  /* writes show at once and sync when there is a signal, so they are not awaited */
+  const live = { set: (c, id, d) => { S.setDoc(ref(c, id), d).catch(bad) }, patch: (c, id, o) => { S.updateDoc(ref(c, id), conv(o)).catch(bad) }, del: (c, id) => { S.deleteDoc(ref(c, id)).catch(bad) } };
+  let stops = [];
+  login = async p => {
+    for (const mail of [APP.crew, APP.bride]) try { await U.signInWithEmailAndPassword(auth, mail, p); return '' } catch (e) {
+      if (e.code === 'auth/network-request-failed') return 'No connection. Try again when you have a signal.';
+      if (e.code === 'auth/too-many-requests') return 'Too many tries. Wait a few minutes.';
+      if (!/invalid-credential|wrong-password|user-not-found|invalid-login/.test(e.code)) return 'Sign-in failed: ' + (e.code || e.message);
+    }
+    return 'That passcode didn’t work.';
+  };
+  /* signing out also wipes the copy saved on this phone */
+  signOut = async () => { stops.forEach(f => f()); stops = []; LS.del('me'); await U.signOut(auth).catch(() => {}); await S.terminate(db).catch(() => {}); await S.clearIndexedDbPersistence(db).catch(() => {}); location.reload() };
+  U.onAuthStateChanged(auth, u => {
+    stops.forEach(f => f()); stops = []; docs = {}; crew = {}; backed = false; role = !u ? null : u.email === APP.crew ? 'crew' : 'bride';
+    if (!u) return loginScreen();
+    store = live; render();
+    const fail = e => { $('#app').innerHTML = `<main class="solo"><h1>Can’t open the plan</h1><p>${e.code === 'permission-denied' ? 'The database rules are blocking this sign-in.' : esc(e.message)}</p></main>` };
+    const watch = (c, put) => stops.push(S.onSnapshot(S.collection(db, c), { includeMetadataChanges: true }, q => { const o = {}; q.forEach(d => { o[d.id] = d.data() }); put(o, q.metadata.fromCache); render() }, fail));
+    watch('planner', (o, cached) => { docs = o; if (!cached) backed = true; });
+    if (role === 'crew') watch('crew', o => { crew = o });
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+window.FB_CONFIG ? startFirebase(window.FB_CONFIG) : startDemo();
+}
+</script>
+</body>
+</html>
